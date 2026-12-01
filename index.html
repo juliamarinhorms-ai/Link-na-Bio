@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Julia Marinho Arquitetura</title>
+  <meta name="description" content="Projetos, portfólio e contato de Julia Marinho Arquitetura.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-40%20-432%201621%201621%22%3E%3Cg%20fill%3D%22%237B2D2A%22%3E%3Crect%20width%3D%22365%22%20height%3D%22183%22/%3E%3Crect%20x%3D%22392%22%20width%3D%22182%22%20height%3D%22365%22/%3E%3Crect%20x%3D%22392%22%20y%3D%22392%22%20width%3D%22182%22%20height%3D%22365%22/%3E%3Cpath%20d%3D%22M0%20392H365V757A365%20365%200%200%201%200%20392Z%22/%3E%3Cpath%20d%3D%22M784%200A365%20365%200%200%201%201149%20365H784Z%22/%3E%3Cpath%20d%3D%22M1176%20365A365%20365%200%200%201%201541%200V365Z%22/%3E%3Crect%20x%3D%22784%22%20y%3D%22392%22%20width%3D%22182%22%20height%3D%22365%22/%3E%3Crect%20x%3D%221359%22%20y%3D%22392%22%20width%3D%22182%22%20height%3D%22365%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#E5E3DA">
+
+  <!-- Prévia ao compartilhar o link (opcional: troque textos e adicione uma imagem) -->
+  <meta property="og:title" content="Julia Marinho Arquitetura">
+  <meta property="og:description" content="Projetos, portfólio e contato de Julia Marinho Arquitetura.">
+  <!-- ✏️ Troque SEUUSUARIO pelo seu usuário do GitHub (a prévia exige endereço completo) -->
+  <meta property="og:image" content="https://SEUUSUARIO.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       ✏️  COR DA MARCA: troque só esta linha.
+       ============================================================ */
+    :root {
+      --brand: #7B2D2A;
+
+      /* Paleta de apoio */
+      --parcel:    #E5E3DA;  /* fundo de papel */
+      --paper:     #F3F1EA;  /* papel claro (aba) */
+      --gold:      #CBB273;  /* amarelo do logo */
+      --capers:    #53461C;  /* verde */
+      --black-fig: #29100C;  /* textos e fechamento */
+
+      --tab-h: 52px;
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "Jost", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--parcel); }
+
+    body {
+      font-family: var(--sans);
+      color: var(--black-fig);
+      background: var(--parcel);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Textura de tecido/papel por cima de tudo */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: .22;
+      mix-blend-mode: multiply;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Símbolo ---------- */
+    .logo {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      width: 44px;
+      color: var(--brand);
+      animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .logo svg { display: block; width: 100%; height: auto; }
+
+    .ig {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      border-radius: 50%;
+      transition: background .3s, color .3s, transform .3s cubic-bezier(.2,.9,.25,1.25);
+      animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .ig svg { width: 24px; height: 24px; }
+    .ig:hover, .ig:focus-visible { background: var(--brand); color: var(--parcel); transform: rotate(-8deg) scale(1.08); outline: none; }
+
+    /* ---------- Cabeçalho ---------- */
+    header {
+      position: relative;
+      padding: clamp(64px, 14vh, 120px) 28px calc(var(--tab-h) + 56px);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(54px, 15vw, 96px);
+      line-height: .92;
+      letter-spacing: -.025em;
+    }
+
+    .sub {
+      display: block;
+      width: fit-content;
+      margin: 14px 0 0 auto;
+      margin-right: clamp(0px, 6vw, 48px);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .bio {
+      max-width: 34ch;
+      margin: 28px auto 0;
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: .75;
+    }
+
+    /* ---------- Faixas / abas ---------- */
+    .band {
+      position: relative;
+      display: block;
+      min-height: calc(var(--tab-h) + 72px);
+      padding: 20px 24px calc(var(--tab-h) + 20px);
+      background: var(--bg);
+      color: var(--fg);
+      text-decoration: none;
+      transition: transform .55s cubic-bezier(.25,1.4,.4,1);
+      /* "backwards": depois de entrar, a animação solta o transform e o hover funciona */
+      animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards;
+      animation-delay: calc(var(--i) * 90ms + 150ms);
+    }
+
+    /* pasta inteira se mexe: ímpares pra esquerda, pares pra direita */
+    a.band { --dir: -1; transform-origin: calc(50% + var(--dir) * -50%) 100%; }
+    a.band:nth-of-type(even) { --dir: 1; }
+    a.band:hover, a.band:focus-visible, a.band:active {
+      transform:
+        translate(calc(var(--dir) * 14px), -12px)
+        rotate(calc(var(--dir) * 1.6deg));
+    }
+    a.band:focus-visible { outline: none; }
+    a.band:focus-visible .tab { text-decoration: underline; text-underline-offset: 4px; }
+
+    .tab {
+      position: absolute;
+      bottom: calc(100% - 1px);
+      left: var(--x, auto);
+      right: var(--r, auto);
+      z-index: 0;
+      height: var(--tab-h);
+      padding: 4px clamp(28px, 8vw, 44px) 0;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: clamp(12.5px, 3.7vw, 15px);
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* formato trapézio da aba de pasta */
+    .tab::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg);
+      border-radius: 16px 16px 0 0;
+      transform: perspective(60px) rotateX(11deg);
+      transform-origin: bottom;
+    }
+
+    /* folha de papel que sai de dentro da pasta no hover */
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 10px;
+      z-index: -2;
+      height: calc(var(--tab-h) - 18px);
+      border-radius: 5px 5px 0 0;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 9px, rgba(41,16,12,.13) 9px 10px)
+        0 14px / 100% calc(100% - 14px) no-repeat,
+        #FBFAF6;
+      box-shadow: none;
+      transform-origin: bottom center;
+      transition: height .5s cubic-bezier(.2,.9,.25,1.25), transform .5s cubic-bezier(.2,.9,.25,1.25), box-shadow .3s;
+    }
+    a.band:hover .tab::after,
+    a.band:focus-visible .tab::after,
+    a.band:active .tab::after {
+      height: calc(var(--tab-h) + 14px);
+      box-shadow: 0 -3px 10px rgba(41,16,12,.18);
+      transform: rotate(-3deg) translateX(-4px);
+    }
+
+    /* aba "abre" levemente */
+    .tab::before { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    a.band:hover .tab::before,
+    a.band:focus-visible .tab::before { transform: perspective(60px) rotateX(16deg); }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .8;
+    }
+
+    .arrow {
+      font-size: 18px;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    }
+    a.band:hover .arrow { transform: translate(3px, -3px); }
+
+    /* Cores de cada faixa */
+    .c1 { --bg: var(--brand);     --fg: var(--parcel); }  /* Projetos   */
+    .c2 { --bg: var(--paper);     --fg: var(--black-fig); } /* Instagram */
+    .c3 { --bg: var(--gold);      --fg: var(--black-fig); } /* Orçamento */
+    .c4 { --bg: var(--capers);    --fg: var(--parcel); }  /* Escritório */
+    .c5 { --bg: var(--black-fig); --fg: var(--gold); }    /* Contato    */
+
+    /* Última faixa preenche o resto da tela */
+    .band.last {
+      flex: 1;
+      min-height: 240px;
+      padding-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .5;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .band, .arrow, .tab::before, .tab::after { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <!-- Símbolo JM -->
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 1541 757" fill="currentColor"><rect width="365" height="183"/><rect x="392" width="182" height="365"/><rect x="392" y="392" width="182" height="365"/><path d="M0 392H365V757A365 365 0 0 1 0 392Z"/><path d="M784 0A365 365 0 0 1 1149 365H784Z"/><path d="M1176 365A365 365 0 0 1 1541 0V365Z"/><rect x="784" y="392" width="182" height="365"/><rect x="1359" y="392" width="182" height="365"/></svg>
+      </span>
+      <!-- Ícone do Instagram -->
+      <a class="ig" href="https://instagram.com/arq.juliamarinho" target="_blank" rel="noopener" aria-label="Instagram @arq.juliamarinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></svg>
+      </a>
+
+      <!-- ✏️ Nome da marca -->
+      <h1>Julia Marinho</h1>
+      <span class="sub">Arquitetura</span>
+      <!-- ✏️ Frase curta (apague o <p> se não quiser) -->
+      <p class="bio">Projetos residenciais e comerciais pensados do conceito ao último detalhe.</p>
+    </header>
+
+    <!--
+      ✏️ LINKS
+      - Troque href, o texto da aba (.tab) e a linha de detalhe (.meta).
+      - --x afasta a aba da esquerda; --r afasta da direita (use um ou outro).
+      - Para adicionar um link, copie um bloco <a> e ajuste --i (ordem da animação).
+    -->
+
+    <a class="band c1" style="--i:0; --x:5%" href="https://wa.link/tchmao" target="_blank" rel="noopener">
+      <span class="tab">Solicite seu orçamento!</span>
+      <span class="meta"><span>Atendimento pelo WhatsApp</span><span class="arrow">↗</span></span>
+    </a>
+
+    <!-- ✏️ Troque "#" pelo link do site quando ele estiver no ar -->
+    <a class="band c2" style="--i:1; --r:6%" href="#" target="_blank" rel="noopener">
+      <span class="tab">Site portfólio</span>
+      <span class="meta"><span>Projetos realizados · em breve</span><span class="arrow">↗</span></span>
+    </a>
+
+    <!-- ✏️ Troque "#" pelo link da página do fluxograma -->
+    <a class="band c3" style="--i:2; --x:12%" href="#" target="_blank" rel="noopener">
+      <span class="tab">Como funciona o projeto</span>
+      <span class="meta"><span>Arquitetônico · Reforma · Interiores · Prefeitura · Consultoria</span><span class="arrow">↗</span></span>
+    </a>
+
+    <a class="band c4" style="--i:3; --r:10%" href="https://wa.me/5521972551565?text=Ol%C3%A1!%20Tudo%20bem%3F%20Sou%20fornecedor%20e%20gostaria%20de%20apresentar%20meus%20produtos%2Fservi%C3%A7os." target="_blank" rel="noopener">
+      <span class="tab">Sou fornecedor</span>
+      <span class="meta"><span>Apresente seus produtos e serviços</span><span class="arrow">↗</span></span>
+    </a>
+
+    <!-- ✏️ Troque "#" pelo link de avaliação do seu Perfil da Empresa no Google -->
+    <a class="band c5 last" style="--i:4; --x:20%" href="#" target="_blank" rel="noopener">
+      <span class="tab">Feedbacks</span>
+      <span class="meta"><span>Avalie sua experiência no Google</span><span class="arrow">↗</span></span>
+      <footer><span>© 2026 Julia Marinho</span><span>@arq.juliamarinho</span></footer>
+    </a>
+  </main>
+</body>
+</html>
